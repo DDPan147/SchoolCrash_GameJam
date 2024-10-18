@@ -55,7 +55,6 @@ public class ArmScript : MonoBehaviour
     {
         if(other.gameObject.tag == "Breakeable")                                //Detecto si el objeto con el que se colisiona es capaz de romperse (Perdon por mi ingles)
         {
-            Debug.Log("Empujo");
             Vector3 direction = other.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
             if (other.GetComponent<Rigidbody>() == null)                        // Detecto si el objeto ajeno tenia un rigidbody, si no se ejecuta lo que hay dentro
             {
