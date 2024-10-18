@@ -65,7 +65,7 @@ public class ArmScript : MonoBehaviour
         }
     }
 
-    private IEnumerator Bosta(GameObject obj)
+    private IEnumerator Bosta(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
     {
         GameObject center = null;
         yield return new WaitForSeconds(timeUntilExplote);
@@ -73,7 +73,7 @@ public class ArmScript : MonoBehaviour
         {
             GameObject[] children = new GameObject[obj.transform.childCount];
             int childNumber = children.Length;
-            for (int i = 0; i < childNumber; i++)
+            for (int i = 0; i < childNumber; i++)                                       //Aqui se busca los hijos y se separa un centro para usarlo como objeto centro de la explosion
             {
                 if(obj.transform.GetChild(0).name == "Center")
                 {
@@ -87,14 +87,14 @@ public class ArmScript : MonoBehaviour
             if(center != null)
             {
                 Rigidbody rb;
-                for (int i = 1; i < childNumber; i++)
+                for (int i = 1; i < childNumber; i++)                                   //Aqui se añade la fuerza de la explosion para que salgan volando
                 {
                     rb = children[i - 1].AddComponent<Rigidbody>();
                     rb.velocity = obj.GetComponent<Rigidbody>().velocity;
                     rb.AddExplosionForce(explosionForce, center.transform.position, explosionRange, 5, ForceMode.Impulse);
                 }
             }
-            Destroy(obj);
+            Destroy(obj);                                                                   //Por ultimo se destruye
             yield return new WaitForSeconds(5);
 
             for (int i = 0;i < childNumber;i++)
