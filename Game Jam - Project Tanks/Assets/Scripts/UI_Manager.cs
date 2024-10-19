@@ -13,6 +13,8 @@ public class MainMenuUIManager : MonoBehaviour
     private void Start()
     {
         VideoPong.Stop();
+        FindObjectOfType<SoundManager>().Play("GameBoyTheme");
+        
     }
     public void StartGame()
     {
@@ -37,7 +39,16 @@ public class MainMenuUIManager : MonoBehaviour
 
     IEnumerator StartGameinTime()
     {
-        yield return new WaitForSeconds(38f);
+        yield return new WaitForSeconds(32f);
+        FindObjectOfType<SoundManager>().Stop("GameBoyTheme");
+
+        StartCoroutine("LoadScena");
+        
+    }
+
+    IEnumerator LoadScena()
+    {
+        yield return new WaitForSeconds(6);
         SceneManager.LoadScene("Level 1");
     }
 
