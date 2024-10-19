@@ -10,10 +10,16 @@ public class MainMenuUIManager : MonoBehaviour
     public VideoPlayer VideoPong;
     public Animator PongPlay;
 
+    private void Start()
+    {
+        VideoPong.Stop();
+    }
     public void StartGame()
     {
         StartCoroutine("StartGameinTime");
+        
         BackgroundLore.Play("Backgorund_Lore");
+
     }
 
     public void Apagaeljuego()
@@ -31,7 +37,7 @@ public class MainMenuUIManager : MonoBehaviour
 
     IEnumerator StartGameinTime()
     {
-        yield return new WaitForSeconds(14);
+        yield return new WaitForSeconds(38f);
         SceneManager.LoadScene("Level 1");
     }
 
