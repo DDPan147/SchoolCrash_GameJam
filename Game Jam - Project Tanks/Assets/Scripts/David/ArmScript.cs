@@ -86,7 +86,7 @@ public class ArmScript : MonoBehaviour
         {
             //Can't break obj, add particles or something
             Debug.Log("Can't be broken");
-            br.StartVibrate(.5f);
+            br.StartVibrate();
         }
     }
 

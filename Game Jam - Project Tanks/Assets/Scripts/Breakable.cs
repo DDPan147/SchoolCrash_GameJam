@@ -7,13 +7,16 @@ public class Breakable : MonoBehaviour
 {
     public int objectLevel;
     public GameObject brokenObject;
+    private GameManager gm;
 
-    public float vibrateScale = 0.1f;
-
-    public void StartVibrate(float maxTime)
+    public void StartVibrate()
     {
+        if(gm == null)
+        {
+            gm = FindObjectOfType<GameManager>();
+        }
         StopAllCoroutines();
-        StartCoroutine(Vibrate(maxTime));
+        StartCoroutine(Vibrate(gm.vibrationTime));
     }
     IEnumerator Vibrate(float time)
     {
@@ -25,9 +28,9 @@ public class Breakable : MonoBehaviour
 
         while(elapsedTime < time) 
         {
-            float x = originalPosition.x + Random.Range(-vibrateScale, vibrateScale);
-            float y = originalPosition.y + Random.Range(-vibrateScale, vibrateScale);
-            float z = originalPosition.z + Random.Range(-vibrateScale, vibrateScale);
+            float x = originalPosition.x + Random.Range(-gm.vibrationScale, gm.vibrationScale);
+            float y = originalPosition.y + Random.Range(-gm.vibrationScale, gm.vibrationScale);
+            float z = originalPosition.z + Random.Range(-gm.vibrationScale, gm.vibrationScale);
 
             transform.position = new Vector3(x, y, z);
             elapsedTime += timeInterval;

@@ -2063,7 +2063,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectLevel: 2
   brokenObject: {fileID: 1316376351}
-  vibrateScale: 0.1
+  vibrateScale: 0.05
 --- !u!65 &1426880922
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2701,7 +2701,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectLevel: 2
   brokenObject: {fileID: 1218216370}
-  vibrateScale: 0.1
+  vibrateScale: 0.05
 --- !u!65 &1791046739
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3135,7 +3135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectLevel: 2
   brokenObject: {fileID: 878653294}
-  vibrateScale: 0.1
+  vibrateScale: 0.05
 --- !u!65 &2065311409
 BoxCollider:
   m_ObjectHideFlags: 0
