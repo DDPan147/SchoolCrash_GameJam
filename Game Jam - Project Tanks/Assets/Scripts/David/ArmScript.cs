@@ -10,7 +10,7 @@ public class ArmScript : MonoBehaviour
     private PlayerControl ThisPlayerControl;
     
 
-    [Header("Ajustes")]
+    [Header("Brazos")]
     public GameObject LeftArm;              
     public GameObject RightArm;
     
@@ -31,8 +31,14 @@ public class ArmScript : MonoBehaviour
 
     public Transform armsCenter;                //Centro de donde se ira propulsado el objeto
 
+    private Player player;
+
     void Awake() => ThisPlayerControl = new PlayerControl();
 
+    void Start()
+    {
+        player = FindObjectOfType<Player>();
+    }
     private void OnEnable()
     {
 
@@ -57,17 +63,28 @@ public class ArmScript : MonoBehaviour
     {
         if(other.gameObject.tag == "Breakeable")                                //Detecto si el objeto con el que se colisiona es capaz de romperse (Perdon por mi ingles)
         {
-            Vector3 direction = other.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
-            if (other.GetComponent<Rigidbody>() == null)                        // Detecto si el objeto ajeno tenia un rigidbody, si no se ejecuta lo que hay dentro
+            Breakable br = other.GetComponent<Breakable>();
+            if (br.objectLevel <= player.playerLevel)
             {
-                Rigidbody rb = other.AddComponent<Rigidbody>();                 //Añado un rigidbody al objeto ajeno para poder empujarlo
-                rb.AddForce(direction.x * forceMultiplayer, direction.y * forceMultiplayer + verticalPropulsion, direction.z * forceMultiplayer, ForceMode.Impulse);  //Formula para empujar el objeto ajeno
-                StartCoroutine(Bosta(other.gameObject));
+                GameObject broken = ReplaceWithBroken(other.GetComponent<Breakable>()); /* Se ha cambiado el objeto que se destruye. Ahora en vez de ser con el que se colisiona es el roto que se saca de la función */
+
+                Vector3 direction = broken.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
+                if (broken.GetComponent<Rigidbody>() == null)                        // Detecto si el objeto ajeno tenia un rigidbody, si no se ejecuta lo que hay dentro
+                {
+                    Rigidbody rb = broken.AddComponent<Rigidbody>();                 //Añado un rigidbody al objeto ajeno para poder empujarlo
+                    rb.AddForce(direction.x * forceMultiplayer, direction.y * forceMultiplayer + verticalPropulsion, direction.z * forceMultiplayer, ForceMode.Impulse);  //Formula para empujar el objeto ajeno
+                    StartCoroutine(BreakObject(broken.gameObject));
+                }
+            }
+            else
+            {
+                //Can't break obj, add particles or something
+                Debug.Log("Can't be broken");
             }
         }
     }
 
-    private IEnumerator Bosta(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
+    private IEnumerator BreakObject(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
     {
         GameObject center = null;
         yield return new WaitForSeconds(timeUntilExplote);
@@ -107,5 +124,15 @@ public class ArmScript : MonoBehaviour
             Destroy(center);
         }
 
+    }
+
+    GameObject ReplaceWithBroken(Breakable other)
+    {
+        player.GetExpPoints(other.objectLevel);
+        other.brokenObject.SetActive(true);
+        other.brokenObject.transform.SetParent(other.transform.parent);
+        Destroy(other.gameObject);
+
+        return other.brokenObject;
     }
 }

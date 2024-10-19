@@ -5,4 +5,5 @@ using UnityEngine;
 public class Breakable : MonoBehaviour
 {
     public int objectLevel;
+    public GameObject brokenObject;
 }

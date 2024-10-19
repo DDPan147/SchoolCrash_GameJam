@@ -10,8 +10,8 @@ public class Player : MonoBehaviour
     [SerializeField][Range(0, 10)] private float turnSpeed;
 
     //Leveling System
-    private int playerLevel;
-    private float currentExp;
+    public int playerLevel;
+    [SerializeField]private float currentExp;
     
 
     //Components & References
@@ -37,6 +37,7 @@ public class Player : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         gm = FindObjectOfType<GameManager>();
+        playerLevel = 1;
     }
 
     public void FixedUpdate()
@@ -44,9 +45,10 @@ public class Player : MonoBehaviour
         MoveAndRotate();
     }
 
-    void GetExpPoints(int typeIndex) //GetExpPoints se llama introduciéndole como parámetro de entrada el nivel del objeto que se ha destruido
+    public void GetExpPoints(int typeIndex) //GetExpPoints se llama introduciéndole como parámetro de entrada el nivel del objeto que se ha destruido
     {
-        currentExp += gm.objectExpPoints[typeIndex]; //a la variable de experiencia actual se le suma el valor de puntos de cada uno de los niveles de objetos
+        currentExp += gm.objectExpPoints[typeIndex - 1]; //a la variable de experiencia actual se le suma el valor de puntos de cada uno de los niveles de objetos
+
         if(currentExp >= gm.playerExpThresholds[playerLevel - 1])  //si la experiencia actual supera el límite de experiencia del nivel, el jugador sube de nivel
         {
             playerLevel++;
