@@ -63,24 +63,30 @@ public class ArmScript : MonoBehaviour
     {
         if(other.gameObject.tag == "Breakeable")                                //Detecto si el objeto con el que se colisiona es capaz de romperse (Perdon por mi ingles)
         {
-            Breakable br = other.GetComponent<Breakable>();
-            if (br.objectLevel <= player.playerLevel)
-            {
-                GameObject broken = ReplaceWithBroken(other.GetComponent<Breakable>()); /* Se ha cambiado el objeto que se destruye. Ahora en vez de ser con el que se colisiona es el roto que se saca de la función */
+            TryBreakBreakable(other);
+        }
+    }
 
-                Vector3 direction = broken.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
-                if (broken.GetComponent<Rigidbody>() == null)                        // Detecto si el objeto ajeno tenia un rigidbody, si no se ejecuta lo que hay dentro
-                {
-                    Rigidbody rb = broken.AddComponent<Rigidbody>();                 //Añado un rigidbody al objeto ajeno para poder empujarlo
-                    rb.AddForce(direction.x * forceMultiplayer, direction.y * forceMultiplayer + verticalPropulsion, direction.z * forceMultiplayer, ForceMode.Impulse);  //Formula para empujar el objeto ajeno
-                    StartCoroutine(BreakObject(broken.gameObject));
-                }
-            }
-            else
+    private void TryBreakBreakable(Collider other)
+    {
+        Breakable br = other.GetComponent<Breakable>();
+        if (br.objectLevel <= player.playerLevel)                           /*Si el  player tiene el nivel necesario para romper el objeto, se rompe*/
+        {
+            GameObject broken = ReplaceWithBroken(other.GetComponent<Breakable>()); /* Se ha cambiado el objeto que se destruye. Ahora en vez de ser con el que se colisiona es el roto que se saca de la función */
+
+            Vector3 direction = broken.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
+            if (broken.GetComponent<Rigidbody>() == null)                        // Detecto si el objeto ajeno tenia un rigidbody, si no se ejecuta lo que hay dentro
             {
-                //Can't break obj, add particles or something
-                Debug.Log("Can't be broken");
+                Rigidbody rb = broken.AddComponent<Rigidbody>();                 //Añado un rigidbody al objeto ajeno para poder empujarlo
+                rb.AddForce(direction.x * forceMultiplayer, direction.y * forceMultiplayer + verticalPropulsion, direction.z * forceMultiplayer, ForceMode.Impulse);  //Formula para empujar el objeto ajeno
+                StartCoroutine(BreakObject(broken.gameObject));
             }
+        }
+        else           /* si el objeto no se puede romper, se empuja un poco*/
+        {
+            //Can't break obj, add particles or something
+            Debug.Log("Can't be broken");
+            br.StartVibrate(.5f);
         }
     }
 
