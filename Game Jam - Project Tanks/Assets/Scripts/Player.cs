@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
@@ -18,27 +19,29 @@ public class Player : MonoBehaviour
 
     private GameManager gm;
 
+    private Vector3 MovementPlayer;
+
+    private PlayerControl ThisPlayerControl;
+
+    void Awake() => ThisPlayerControl = new PlayerControl();
+
+    private void OnEnable()
+    {
+        ThisPlayerControl.Enable();
+
+        ThisPlayerControl.PlayerInGame.Movement.performed += OnMovement;
+        ThisPlayerControl.PlayerInGame.Movement.canceled += OnMovement;
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         gm = FindObjectOfType<GameManager>();
     }
 
-    void Update()
+    public void FixedUpdate()
     {
-        if (Input.GetAxisRaw("Horizontal") != 0)
-        {
-                                        //turnSpeed se multiplica por 20 para poder hacer que los rangos de moveSpeed y turnSpeed sean parecidos
-            rb.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y + turnSpeed * 40 * Input.GetAxisRaw("Horizontal") * Time.deltaTime, transform.eulerAngles.z);
-        }
-        if (Input.GetAxisRaw("Vertical") != 0)
-        {
-            rb.velocity = transform.forward * moveSpeed * Input.GetAxisRaw("Vertical");
-        }
-        else
-        {
-            rb.velocity = Vector2.zero;
-        }
+        MoveAndRotate();
     }
 
     void GetExpPoints(int typeIndex) //GetExpPoints se llama introduciéndole como parámetro de entrada el nivel del objeto que se ha destruido
@@ -48,6 +51,17 @@ public class Player : MonoBehaviour
         {
             playerLevel++;
         }
+    }
+
+    void OnMovement(InputAction.CallbackContext context)
+    {
+        MovementPlayer = context.ReadValue<Vector3>();
+    }
+
+    public void MoveAndRotate()
+    {
+        rb.velocity = transform.forward * MovementPlayer.z * moveSpeed;
+        transform.Rotate(new Vector3(0, MovementPlayer.x, 0) * turnSpeed);
     }
 
 }
