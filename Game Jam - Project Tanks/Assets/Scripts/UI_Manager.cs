@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 public class MainMenuUIManager : MonoBehaviour
 {
     public Animator BackgroundLore;
-    public Animator TextLore1;
-    public Animator TextLore2;
+    public VideoPlayer VideoPong;
+    public Animator PongPlay;
 
     public void StartGame()
     {
@@ -23,11 +24,9 @@ public class MainMenuUIManager : MonoBehaviour
 
     public void TextoLore1()
     {
-        TextLore1.Play("TextoLore1");
-    }
-    public void TextoLore2()
-    {
-        TextLore2.Play("TextoLore2");
+        PongPlay.Play("VideoPLay");
+;       VideoPong.Play();
+
     }
 
     IEnumerator StartGameinTime()
