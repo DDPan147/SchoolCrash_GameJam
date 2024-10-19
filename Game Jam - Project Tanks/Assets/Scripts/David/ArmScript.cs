@@ -2,14 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ArmScript : MonoBehaviour
 {
-    private Animator armAnimator;               //Animator del brazo
 
-    [Header("Configuracion del brazo")]
-    public bool isRightArm;
+    private PlayerControl ThisPlayerControl;
+    
 
+    [Header("Ajustes")]
+    public GameObject LeftArm;              
+    public GameObject RightArm;
+    
     [Space]
 
     [Header("Ajustes")]
@@ -26,29 +30,27 @@ public class ArmScript : MonoBehaviour
     [Space]
 
     public Transform armsCenter;                //Centro de donde se ira propulsado el objeto
-    void Start()
+
+    void Awake() => ThisPlayerControl = new PlayerControl();
+
+    private void OnEnable()
     {
-        armAnimator = GetComponent<Animator>();
+
+        ThisPlayerControl.Enable();
+
+        ThisPlayerControl.PlayerInGame.LeftPunch.performed += OnLeftPunch;
+
+        ThisPlayerControl.PlayerInGame.RightPunch.performed += OnRightPunch;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnLeftPunch(InputAction.CallbackContext context)
     {
-        if(isRightArm)                      //Condicion que indica si el brazo es el derecho pues se activa la animacion del brazo derecho, si no el izquierdo
-        {
-            if (Input.GetMouseButtonDown(1)) //Right Click
-            {
-                armAnimator.Play("RightPunch");
-            }
-        }
-        else
-        {
-            if (Input.GetMouseButtonDown(0)) //Left Click
-            {
-                armAnimator.Play("LeftPunch");
-            }
-        }
-        
+        LeftArm.GetComponent<Animator>().Play("LeftPunch");
+    }
+
+    public void OnRightPunch(InputAction.CallbackContext context)
+    {
+        RightArm.GetComponent<Animator>().Play("RightPunch");
     }
 
     private void OnTriggerEnter(Collider other)
