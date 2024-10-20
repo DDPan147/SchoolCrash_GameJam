@@ -86,7 +86,7 @@ public class ReworkArmScript : MonoBehaviour
             {
                 Rigidbody rb = broken.AddComponent<Rigidbody>();                 //Añado un rigidbody al objeto ajeno para poder empujarlo
                 rb.AddForce(direction.x * forceMultiplayer, direction.y * forceMultiplayer + verticalPropulsion, direction.z * forceMultiplayer, ForceMode.Impulse);  //Formula para empujar el objeto ajeno
-                StartCoroutine(BreakObject(broken.gameObject));
+                StartCoroutine(Bosta(broken.gameObject));
             }
         }
         else           /* si el objeto no se puede romper, vibra un poco*/
@@ -97,7 +97,7 @@ public class ReworkArmScript : MonoBehaviour
         }
     }
 
-    private IEnumerator BreakObject(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
+    private IEnumerator Bosta(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
     {
         GameObject center = null;
         yield return new WaitForSeconds(timeUntilExplote);
@@ -123,6 +123,7 @@ public class ReworkArmScript : MonoBehaviour
                 for (int i = 1; i < childNumber; i++)                                   //Aqui se añade la fuerza de la explosion para que salgan volando
                 {
                     rb = children[i - 1].AddComponent<Rigidbody>();
+                    children[i - 1].AddComponent<BoxCollider>();
                     rb.velocity = obj.GetComponent<Rigidbody>().velocity;
                     rb.AddExplosionForce(explosionForce, center.transform.position, explosionRange, 5, ForceMode.Impulse);
                 }
