@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        screenPixelize.settings.screenHeight = 220;
         StartCoroutine(Pixelate());
         playerExpThresholdsTransformed[0] = playerExpThresholds[0];
         playerExpThresholdsTransformed[1] = playerExpThresholds[1] - playerExpThresholds[0];

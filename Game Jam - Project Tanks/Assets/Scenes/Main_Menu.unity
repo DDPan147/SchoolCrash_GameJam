@@ -182,6 +182,60 @@ MonoBehaviour:
     volume: 0.53
     loop: 1
     source: {fileID: 0}
+  - type: 1
+    name: ObjetoRompiendose1
+    clip: {fileID: 8300000, guid: 053382495554452479060d8991f63433, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: ObjetoRompiendose2
+    clip: {fileID: 8300000, guid: cbecf354eccdfae4cae7493decd342de, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: ObjetoRompiendose3
+    clip: {fileID: 8300000, guid: 61419e5642ee00e40a82cca64208390c, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: ObjetoRompiendose4
+    clip: {fileID: 8300000, guid: b8327d838ab9050468a5e888a9022867, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: PunyetazoAlAire1
+    clip: {fileID: 8300000, guid: e24fe49ff09e0494b9ac6d7c08a6eb98, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: ObjetoRompiendose5
+    clip: {fileID: 8300000, guid: 1a26b42b190a71744bdfadad6d8a7328, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: PunyetazoAlAire2
+    clip: {fileID: 8300000, guid: bba9850d13ae8b74a9da843b2a32d6d6, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: PunyetazoGolpe
+    clip: {fileID: 8300000, guid: 617b1b8e1f7e0bc4ea3a2bdf67696ebc, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
+  - type: 1
+    name: SubidaDeNivel
+    clip: {fileID: 8300000, guid: cc08c483909044d4d8fa41ed2eb58e87, type: 3}
+    volume: 0.42
+    loop: 0
+    source: {fileID: 0}
   currentTheme:
     type: 0
     name: 
@@ -289,8 +343,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 90
-  m_fontSizeBase: 90
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -673,8 +727,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 90
-  m_fontSizeBase: 90
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -941,8 +995,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 148, y: -176}
-  m_SizeDelta: {x: 269.05, y: -357}
+  m_AnchoredPosition: {x: 148, y: -169}
+  m_SizeDelta: {x: 269.05, y: -377.685}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1162900805
 MonoBehaviour:
@@ -1187,8 +1241,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 148, y: -82.999985}
-  m_SizeDelta: {x: 269.0439, y: -357.0015}
+  m_AnchoredPosition: {x: 148, y: -96}
+  m_SizeDelta: {x: 269.0439, y: -378.1718}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1429040216
 MonoBehaviour:
@@ -1455,8 +1509,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 95.502}
-  m_SizeDelta: {x: 24.8951, y: -419.0806}
+  m_AnchoredPosition: {x: 1.4033, y: 32}
+  m_SizeDelta: {x: 37.2543, y: -407.1024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1810843300
 MonoBehaviour:
