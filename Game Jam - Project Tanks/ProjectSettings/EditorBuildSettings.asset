@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 1.unity
     guid: 4ae3bb82008374c45915c2ec3332f39b
+  - enabled: 1
+    path: Assets/Scenes/Creditos.unity
+    guid: 05008f04b169daa4192a83428a04395b
   m_configObjects: {}
