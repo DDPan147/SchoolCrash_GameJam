@@ -39,7 +39,7 @@ public class MainMenuUIManager : MonoBehaviour
 
     IEnumerator StartGameinTime()
     {
-        yield return new WaitForSeconds(32f);
+        yield return new WaitForSeconds(38f);
         FindObjectOfType<SoundManager>().Stop("GameBoyTheme");
 
         StartCoroutine("LoadScena");
@@ -48,7 +48,7 @@ public class MainMenuUIManager : MonoBehaviour
 
     IEnumerator LoadScena()
     {
-        yield return new WaitForSeconds(6);
+        yield return new WaitForSeconds(8);
         SceneManager.LoadScene("Level 1");
     }
 
