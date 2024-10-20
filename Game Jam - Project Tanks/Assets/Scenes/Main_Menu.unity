@@ -162,10 +162,10 @@ MonoBehaviour:
     name: MADNESS (WithIntro)
     clip: {fileID: 8300000, guid: 0dace2e413d77004d854c8ab016379f1, type: 3}
     volume: 0.507
-    loop: 1
+    loop: 0
     source: {fileID: 0}
   - type: 0
-    name: MADNESS
+    name: MADNESS V1
     clip: {fileID: 8300000, guid: 3e58204de02a52b49adfa39faa8c69e2, type: 3}
     volume: 0.53
     loop: 1

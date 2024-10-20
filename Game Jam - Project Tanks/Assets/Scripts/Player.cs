@@ -19,6 +19,8 @@ public class Player : MonoBehaviour
 
     private GameManager gm;
 
+    private SoundManager sm;
+
     private Vector3 MovementPlayer;
 
     private PlayerControl ThisPlayerControl;
@@ -39,6 +41,7 @@ public class Player : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         gm = FindObjectOfType<GameManager>();
+        sm = FindObjectOfType<SoundManager>();
         playerLevel = 1;
     }
 
@@ -56,6 +59,7 @@ public class Player : MonoBehaviour
             if (currentExp >= gm.playerExpThresholds[playerLevel - 1])  //si la experiencia actual supera el límite de experiencia del nivel, el jugador sube de nivel
             {
                 playerLevel++;
+                sm.Play("SubidaDeNivel");
             }
         }
     }

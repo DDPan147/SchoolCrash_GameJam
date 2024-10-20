@@ -25,19 +25,44 @@ public class GameManager : MonoBehaviour
     [Header("UI")]
     [SerializeField]private Image powerBarFill;
 
+    private SoundManager sm;
+    private Player player;
+    private bool IntroDone;
+
 
     void Start()
     {
+        player = FindObjectOfType<Player>();
+        sm = FindObjectOfType<SoundManager>();
+        IntroDone = false;
         screenPixelize.settings.screenHeight = 220;
         StartCoroutine(Pixelate());
         playerExpThresholdsTransformed[0] = playerExpThresholds[0];
         playerExpThresholdsTransformed[1] = playerExpThresholds[1] - playerExpThresholds[0];
         playerExpThresholdsTransformed[2] = playerExpThresholds[2] - playerExpThresholds[1] - playerExpThresholds[0];
+        sm.Play("MADNESS (WithIntro)");
+        StartCoroutine("MADNESINTRO");
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        
+        if (IntroDone && player.playerLevel == 1)
+        {
+            sm.StopAllMusic();
+            sm.Play("MADNESS");
+        }
+        else if (IntroDone && player.playerLevel == 2)
+        {
+            sm.StopAllMusic();
+            sm.Play("MADNESS V2");
+        }
+        else if (IntroDone && player.playerLevel == 3)
+        {
+            sm.StopAllMusic();
+            sm.Play("MADNESS V3");
+        }
+
+
     }
 
     IEnumerator Pixelate()
@@ -83,5 +108,12 @@ public class GameManager : MonoBehaviour
         }
 
         powerBarFill.fillAmount = fillAmount;
+    }
+
+    IEnumerator MADNESINTRO()
+    {
+        yield return new WaitForSeconds(83f);
+        IntroDone = true;
+
     }
 }

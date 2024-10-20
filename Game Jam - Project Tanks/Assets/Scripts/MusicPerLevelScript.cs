@@ -21,17 +21,17 @@ public class MusicPerLevelScript : MonoBehaviour
     {
         if (IntroDone && LevelPlayer == 1)
         {
-            Audio_Manager.Stop("MADNESS (WithIntro)");
+            Audio_Manager.StopAllMusic();
             Audio_Manager.Play("MADNESS");
         }
         else if(IntroDone && LevelPlayer == 2)
         {
-            Audio_Manager.Stop("MADNESS");
+            Audio_Manager.StopAllMusic();
             Audio_Manager.Play("MADNESS V2");
         }
         else if (IntroDone && LevelPlayer == 3)
         {
-            Audio_Manager.Stop("MADNESS V2");
+            Audio_Manager.StopAllMusic();
             Audio_Manager.Play("MADNESS V3");
         }
 

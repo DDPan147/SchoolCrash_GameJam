@@ -34,6 +34,7 @@ public class ReworkArmScript : MonoBehaviour
 
     private Player player;
     private GameManager gm;
+    private SoundManager sm;
     private Animator armsAnimator;
 
     void Awake() => ThisPlayerControl = new PlayerControl();
@@ -43,6 +44,7 @@ public class ReworkArmScript : MonoBehaviour
         player = FindObjectOfType<Player>();
         gm = FindObjectOfType<GameManager>();
         armsAnimator = GetComponent<Animator>();
+        sm = FindObjectOfType<SoundManager>();
     }
     private void OnEnable()
     {
@@ -56,12 +58,13 @@ public class ReworkArmScript : MonoBehaviour
 
     public void OnLeftPunch(InputAction.CallbackContext context)
     {
-       armsAnimator.Play("Armature_SM_Left_Attack");
+        armsAnimator.Play("Armature_SM_Left_Attack");
     }
 
     public void OnRightPunch(InputAction.CallbackContext context)
     {
-       armsAnimator.Play("Armature_SM_Right_Attack_001");
+        armsAnimator.Play("Armature_SM_Right_Attack_001");
+        Invoke("PlayPunyetazoAlAire", 0.1f);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -74,10 +77,11 @@ public class ReworkArmScript : MonoBehaviour
 
     private void TryBreakBreakable(Collider other)
     {
+        CancelInvoke();
         Breakable br = other.GetComponent<Breakable>();
         if (br.objectLevel <= player.playerLevel)                           /*Si el  player tiene el nivel necesario para romper el objeto, se rompe*/
         {
-            
+
             GameObject broken = ReplaceWithBroken(other.GetComponent<Breakable>()); /* Se ha cambiado el objeto que se destruye. Ahora en vez de ser con el que se colisiona es el roto que se saca de la función */
 
             Vector3 direction = broken.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
@@ -90,14 +94,14 @@ public class ReworkArmScript : MonoBehaviour
         }
         else           /* si el objeto no se puede romper, vibra un poco*/
         {
-            //Can't break obj, add particles or something
-            Debug.Log("Can't be broken");
             br.StartVibrate();
+            sm.Play("PunyetazoGolpe");
         }
     }
 
     private IEnumerator Bosta(GameObject obj)                                           //Funcion que hace que los objetos se separen del objeto padre y que exploten a la vez que se destruya al paso de un tiempo
     {
+        PlayBrokenObjectSound();
         GameObject center = null;
         yield return new WaitForSeconds(timeUntilExplote);
         gm.Unpixelate();
@@ -148,5 +152,17 @@ public class ReworkArmScript : MonoBehaviour
         Destroy(other.gameObject);
 
         return other.brokenObject;
+    }
+
+    void PlayPunyetazoAlAire()
+    {
+        int num = Random.Range(1, 3);
+        sm.Play("PunyetazoAlAire" + num);
+    }
+
+    void PlayBrokenObjectSound()
+    {
+        int num = Random.Range(1, 6);
+        sm.Play("ObjetoRompiendose" + num);
     }
 }
