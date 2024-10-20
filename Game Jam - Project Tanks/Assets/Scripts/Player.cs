@@ -49,9 +49,12 @@ public class Player : MonoBehaviour
     {
         currentExp += gm.objectExpPoints[typeIndex - 1]; //a la variable de experiencia actual se le suma el valor de puntos de cada uno de los niveles de objetos
         gm.RefreshPowerBar(currentExp);
-        if(currentExp >= gm.playerExpThresholds[playerLevel - 1])  //si la experiencia actual supera el límite de experiencia del nivel, el jugador sube de nivel
+        if(playerLevel < 4)
         {
-            playerLevel++;
+            if (currentExp >= gm.playerExpThresholds[playerLevel - 1])  //si la experiencia actual supera el límite de experiencia del nivel, el jugador sube de nivel
+            {
+                playerLevel++;
+            }
         }
     }
 
