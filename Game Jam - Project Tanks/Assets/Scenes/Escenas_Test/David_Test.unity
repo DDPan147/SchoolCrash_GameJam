@@ -613,6 +613,12 @@ Transform:
   - {fileID: 1254183096}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &476025351 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3920364563000704413, guid: 44f32da801197fd448325c349098796d,
+    type: 3}
+  m_PrefabInstance: {fileID: 1226423938}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &486132325 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2046015460296139949, guid: 1a3e16ce398f8264c8bcccc29d1fbbc6,
@@ -1149,6 +1155,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 372053829077534445, guid: 44f32da801197fd448325c349098796d,
+        type: 3}
+      propertyPath: armsAndCam
+      value: 
+      objectReference: {fileID: 476025351}
     - target: {fileID: 616585460198061990, guid: 44f32da801197fd448325c349098796d,
         type: 3}
       propertyPath: m_Name
@@ -1203,16 +1214,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7273386292257988693, guid: 44f32da801197fd448325c349098796d,
-        type: 3}
-      propertyPath: m_Constraints
-      value: 112
-      objectReference: {fileID: 0}
-    - target: {fileID: 7789315695732825285, guid: 44f32da801197fd448325c349098796d,
-        type: 3}
-      propertyPath: verticalPropulsion
-      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
