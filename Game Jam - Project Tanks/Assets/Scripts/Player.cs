@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
 
     private PlayerControl ThisPlayerControl;
 
+    public GameObject armsAndCam;
+
     void Awake() => ThisPlayerControl = new PlayerControl();
 
     private void OnEnable()
@@ -67,6 +69,19 @@ public class Player : MonoBehaviour
     {
         rb.velocity = transform.forward * MovementPlayer.z * moveSpeed;
         transform.Rotate(new Vector3(0, MovementPlayer.x, 0) * turnSpeed);
+        if(armsAndCam.transform.rotation.x > -35 && armsAndCam.transform.rotation.x < 35)
+        {
+            armsAndCam.transform.Rotate(new Vector3(Input.GetAxisRaw("Vertical"), 0, 0) * turnSpeed);
+        }
+        if(armsAndCam.transform.localEulerAngles.x < 325 && armsAndCam.transform.localEulerAngles.x > 60)
+        {
+            armsAndCam.transform.localRotation = Quaternion.Euler(-34,0,0);
+        }
+        else if(armsAndCam.transform.localEulerAngles.x > 35 && armsAndCam.transform.localEulerAngles.x < 200)
+        {
+            armsAndCam.transform.localRotation = Quaternion.Euler(34, 0, 0);
+        }
+        
     }
 
 }
