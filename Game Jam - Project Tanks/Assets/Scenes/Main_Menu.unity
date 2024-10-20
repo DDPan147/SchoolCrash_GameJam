@@ -160,9 +160,27 @@ MonoBehaviour:
     source: {fileID: 0}
   - type: 0
     name: 
-    clip: {fileID: 0}
-    volume: 0
-    loop: 0
+    clip: {fileID: 8300000, guid: 0dace2e413d77004d854c8ab016379f1, type: 3}
+    volume: 0.507
+    loop: 1
+    source: {fileID: 0}
+  - type: 0
+    name: 
+    clip: {fileID: 8300000, guid: 3e58204de02a52b49adfa39faa8c69e2, type: 3}
+    volume: 0.53
+    loop: 1
+    source: {fileID: 0}
+  - type: 0
+    name: 
+    clip: {fileID: 8300000, guid: f507d68ba33ddf546a7e0520cb65a7ee, type: 3}
+    volume: 0.53
+    loop: 1
+    source: {fileID: 0}
+  - type: 0
+    name: 
+    clip: {fileID: 8300000, guid: eaf744bcece398c45b42606cd95e6ed9, type: 3}
+    volume: 0.53
+    loop: 1
     source: {fileID: 0}
   currentTheme:
     type: 0
@@ -571,7 +589,7 @@ VideoPlayer:
   m_AspectRatio: 2
   m_DataSource: 0
   m_TimeUpdateMode: 1
-  m_PlaybackSpeed: 1
+  m_PlaybackSpeed: 0.85
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
