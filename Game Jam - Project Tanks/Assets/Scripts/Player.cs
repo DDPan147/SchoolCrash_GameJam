@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
 
     //Leveling System
     public int playerLevel;
-    [SerializeField]private float currentExp;
+    [SerializeField]private int currentExp;
     
 
     //Components & References
@@ -48,7 +48,7 @@ public class Player : MonoBehaviour
     public void GetExpPoints(int typeIndex) //GetExpPoints se llama introduciéndole como parámetro de entrada el nivel del objeto que se ha destruido
     {
         currentExp += gm.objectExpPoints[typeIndex - 1]; //a la variable de experiencia actual se le suma el valor de puntos de cada uno de los niveles de objetos
-
+        gm.RefreshPowerBar(currentExp);
         if(playerLevel < 4)
         {
             if (currentExp >= gm.playerExpThresholds[playerLevel - 1])  //si la experiencia actual supera el límite de experiencia del nivel, el jugador sube de nivel
@@ -56,7 +56,6 @@ public class Player : MonoBehaviour
                 playerLevel++;
             }
         }
-        
     }
 
     void OnMovement(InputAction.CallbackContext context)
