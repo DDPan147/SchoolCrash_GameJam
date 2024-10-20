@@ -12,13 +12,43 @@ public class GameManager : MonoBehaviour
     public float vibrationTime;
     public float vibrationScale;
 
+    [Header("ScreenPixelize")]
+    public PixelizeFeature screenPixelize;          //Variable que hace que la pantalla se pixele (Para acceder al valor: screenPixelize.settings.screenHeight)
+    [Space(10)]
+    public int pixelationRate;
+    public int pixelationTime;
+    public int depixelationPunchRate;
+
+
     void Start()
     {
-        
+        StartCoroutine(Pixelate());
     }
 
     void Update()
     {
         
+    }
+
+    IEnumerator Pixelate()
+    {
+        while (screenPixelize.settings.screenHeight > 5) 
+        {
+            screenPixelize.settings.screenHeight -= pixelationRate;
+            if(screenPixelize.settings.screenHeight < 5)
+            {
+                screenPixelize.settings.screenHeight = 5;
+            }
+            yield return new WaitForSeconds(pixelationTime);
+        }       
+    }
+
+    public void Unpixelate()
+    {
+        screenPixelize.settings.screenHeight += depixelationPunchRate;
+        if (screenPixelize.settings.screenHeight > 220)
+        {
+            screenPixelize.settings.screenHeight = 220;
+        }
     }
 }

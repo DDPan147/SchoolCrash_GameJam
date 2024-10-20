@@ -33,6 +33,7 @@ public class ReworkArmScript : MonoBehaviour
     public Transform armsCenter;                //Centro de donde se ira propulsado el objeto
 
     private Player player;
+    private GameManager gm;
     private Animator armsAnimator;
 
     void Awake() => ThisPlayerControl = new PlayerControl();
@@ -40,6 +41,7 @@ public class ReworkArmScript : MonoBehaviour
     void Start()
     {
         player = FindObjectOfType<Player>();
+        gm = FindObjectOfType<GameManager>();
         armsAnimator = GetComponent<Animator>();
     }
     private void OnEnable()
@@ -85,7 +87,7 @@ public class ReworkArmScript : MonoBehaviour
                 StartCoroutine(BreakObject(broken.gameObject));
             }
         }
-        else           /* si el objeto no se puede romper, se empuja un poco*/
+        else           /* si el objeto no se puede romper, vibra un poco*/
         {
             //Can't break obj, add particles or something
             Debug.Log("Can't be broken");
@@ -97,6 +99,7 @@ public class ReworkArmScript : MonoBehaviour
     {
         GameObject center = null;
         yield return new WaitForSeconds(timeUntilExplote);
+        gm.Unpixelate();
         if (obj.transform.GetChild(0))
         {
             GameObject[] children = new GameObject[obj.transform.childCount];
