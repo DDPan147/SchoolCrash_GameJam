@@ -8,7 +8,12 @@ public class Breakable : MonoBehaviour
     public int objectLevel;
     public GameObject brokenObject;
     private GameManager gm;
+    private Vector3 originalPosition;
 
+    void Start()
+    {
+        originalPosition = transform.position;
+    }
     public void StartVibrate()
     {
         if(gm == null)
@@ -20,8 +25,6 @@ public class Breakable : MonoBehaviour
     }
     IEnumerator Vibrate(float time)
     {
-        Vector3 originalPosition = transform.position;
-
         float timeInterval = Time.deltaTime;
 
         float elapsedTime = 0;
