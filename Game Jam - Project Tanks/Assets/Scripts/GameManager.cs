@@ -64,34 +64,23 @@ public class GameManager : MonoBehaviour
     public void RefreshPowerBar(int exp)
     {
         float fillAmount = 0;
-
-        
-        float level1Points = 0;
-        float level2Points = 0;
-        float level3Points = 0;
         for(int i  = 0; i < exp; i++)
         {
             if(i < playerExpThresholds[0])
             {
                 fillAmount += 1.0f / (playerExpThresholdsTransformed[0] * 2.9887f);
-                level1Points++;
             }
             else if (i >= playerExpThresholds[0] && i < playerExpThresholds[1])
             {
                 fillAmount += 1.0f / (playerExpThresholdsTransformed[1] * 2.7142f);
-                level2Points++;
             }
             else if (i >= playerExpThresholds[1] && i < playerExpThresholds[2])
             {
                 fillAmount += 1.0f / (playerExpThresholdsTransformed[2] * 3.3670f);
-                level3Points++;
             }
 
         }
 
         powerBarFill.fillAmount = fillAmount;
-        Debug.Log("Level 1 points: " + level1Points);
-        Debug.Log("Level 2 points: " + level2Points);
-        Debug.Log("Level 3 points: " + level3Points);
     }
 }
