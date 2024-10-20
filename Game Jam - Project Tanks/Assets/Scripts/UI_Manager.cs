@@ -51,6 +51,5 @@ public class MainMenuUIManager : MonoBehaviour
         yield return new WaitForSeconds(6);
         SceneManager.LoadScene("Level 1");
     }
-
 }
 
