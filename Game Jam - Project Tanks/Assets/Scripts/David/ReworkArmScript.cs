@@ -79,6 +79,7 @@ public class ReworkArmScript : MonoBehaviour
         Breakable br = other.GetComponent<Breakable>();
         if (br.objectLevel <= player.playerLevel)                           /*Si el  player tiene el nivel necesario para romper el objeto, se rompe*/
         {
+            
             GameObject broken = ReplaceWithBroken(other.GetComponent<Breakable>()); /* Se ha cambiado el objeto que se destruye. Ahora en vez de ser con el que se colisiona es el roto que se saca de la función */
 
             Vector3 direction = broken.transform.position - armsCenter.position; //Calculo el vector direccion de donde va a salir disparado el objeto
