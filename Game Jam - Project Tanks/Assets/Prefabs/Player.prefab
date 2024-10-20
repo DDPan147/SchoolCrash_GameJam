@@ -685,6 +685,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3164877162280256306}
     m_Modifications:
+    - target: {fileID: 2262725214864013582, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: m_Size.z
+      value: 0.7599631
+      objectReference: {fileID: 0}
+    - target: {fileID: 2262725214864013582, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: m_Center.z
+      value: 2.3110733
+      objectReference: {fileID: 0}
+    - target: {fileID: 2316799542144169639, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: m_Constraints
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 3545948458657748879, guid: 194089bdbe9516146a5e6ea1ef821f72,
         type: 3}
       propertyPath: m_Name
@@ -739,6 +754,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8489421204499846399, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: m_Size.z
+      value: 0.8058736
+      objectReference: {fileID: 0}
+    - target: {fileID: 8489421204499846399, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: m_Center.z
+      value: 2.334028
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
