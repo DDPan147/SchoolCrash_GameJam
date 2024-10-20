@@ -48,7 +48,7 @@ public class MainMenuUIManager : MonoBehaviour
 
     IEnumerator LoadScena()
     {
-        yield return new WaitForSeconds(8);
+        yield return new WaitForSeconds(6);
         SceneManager.LoadScene("Level 1");
     }
 
