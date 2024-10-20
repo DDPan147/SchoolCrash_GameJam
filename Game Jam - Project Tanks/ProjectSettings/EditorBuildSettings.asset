@@ -12,6 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Main_Menu.unity
     guid: 775cc65a448c61a4a9dd68b634125ea3
   - enabled: 1
-    path: Assets/Scenes/Blocking_Arnau/Level 1.unity
+    path: Assets/Scenes/Level 1.unity
     guid: 4ae3bb82008374c45915c2ec3332f39b
   m_configObjects: {}

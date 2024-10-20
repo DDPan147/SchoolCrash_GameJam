@@ -49,6 +49,7 @@ public class MainMenuUIManager : MonoBehaviour
     IEnumerator LoadScena()
     {
         yield return new WaitForSeconds(6);
+        Destroy(VideoPong.gameObject);
         SceneManager.LoadScene("Level 1");
     }
 }
