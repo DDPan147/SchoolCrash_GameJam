@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 public class ReworkArmScript : MonoBehaviour
 {
 
     private PlayerControl ThisPlayerControl;
 
-
+    public PixelizeFeature screenPixelize;          //Variable que hace que la pantalla se pixele (Para acceder al valor: screenPixelize.settings.screenHeight)
     /*[Header("Brazos")]
     public GameObject LeftArm;
     public GameObject RightArm;*/

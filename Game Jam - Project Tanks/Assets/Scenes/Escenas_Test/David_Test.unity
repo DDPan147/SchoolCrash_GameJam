@@ -1769,6 +1769,24 @@ PrefabInstance:
       propertyPath: m_Name
       value: BothArms
       objectReference: {fileID: 0}
+    - target: {fileID: 4489902266731362421, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: hola
+      value: 
+      objectReference: {fileID: 11400000, guid: d0e2fc18fe036412f8223b3b3d9ad574,
+        type: 2}
+    - target: {fileID: 4489902266731362421, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: vdiowe
+      value: 
+      objectReference: {fileID: 7268262396647391024, guid: c40be3174f62c4acf8c1216858c64956,
+        type: 2}
+    - target: {fileID: 4489902266731362421, guid: 194089bdbe9516146a5e6ea1ef821f72,
+        type: 3}
+      propertyPath: screenPixelize
+      value: 
+      objectReference: {fileID: 7268262396647391024, guid: c40be3174f62c4acf8c1216858c64956,
+        type: 2}
     - target: {fileID: 6020977203311842346, guid: 194089bdbe9516146a5e6ea1ef821f72,
         type: 3}
       propertyPath: m_LocalPosition.x
