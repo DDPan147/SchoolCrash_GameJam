@@ -294,6 +294,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -60.384304
       objectReference: {fileID: 0}
+    - target: {fileID: 6429985070174638194, guid: 87b446aa489c78e4a8e1a9ab8c3a9a5f,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: de22e15930d9c974eb7cc93dda61293c, type: 2}
     - target: {fileID: 8337779550395051494, guid: 87b446aa489c78e4a8e1a9ab8c3a9a5f,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -390,6 +395,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5cf84149b916a4eb3b329e01eacac4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  screenPixelize: {fileID: 7268262396647391024, guid: c40be3174f62c4acf8c1216858c64956,
+    type: 2}
   forceMultiplayer: 7
   verticalPropulsion: 5
   timeUntilExplote: 0.1
