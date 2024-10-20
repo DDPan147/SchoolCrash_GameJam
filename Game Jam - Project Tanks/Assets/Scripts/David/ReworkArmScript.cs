@@ -55,11 +55,13 @@ public class ReworkArmScript : MonoBehaviour
     public void OnLeftPunch(InputAction.CallbackContext context)
     {
        armsAnimator.Play("Armature_SM_Left_Attack");
+        screenPixelize.settings.screenHeight = 110;
     }
 
     public void OnRightPunch(InputAction.CallbackContext context)
     {
        armsAnimator.Play("Armature_SM_Right_Attack_001");
+        screenPixelize.settings.screenHeight = 220;
     }
 
     private void OnTriggerEnter(Collider other)
