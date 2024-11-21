@@ -92,13 +92,13 @@ public class Microfono1 : MonoBehaviour
             {
                 puntosYRayas += "";
             }
-            else if (230 < contadorSamples && contadorSamples < 270)
+            else if (170 < contadorSamples && contadorSamples < 400)
             {
                 puntosYRayas += " ";
             }
             else if (700 < contadorSamples && contadorSamples < 800)
             {
-                puntosYRayas += "/";
+                puntosYRayas += " / ";
             }
             contadorSamples = 0;
         }
