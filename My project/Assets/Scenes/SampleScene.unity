@@ -159,7 +159,8 @@ MonoBehaviour:
   tiempoGrabacion: 1
   frecuencia: 44100
   nivelMedia: 0
-  umbral: 0.5
+  umbral: 0.01
+  historiaContadorSamples: 
 --- !u!54 &28222895
 Rigidbody:
   m_ObjectHideFlags: 0

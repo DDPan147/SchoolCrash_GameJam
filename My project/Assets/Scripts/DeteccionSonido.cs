@@ -21,6 +21,11 @@ public class Microfono1 : MonoBehaviour
     float[] audioGrabado;
     const int longitud = 512;
 
+    bool sampleActual;
+    bool sampleAnterior;
+    int contadorSamples;
+    [SerializeField]List<int> historiaContadorSamples = new List<int>();
+    public string puntosYRayas;
     void Start()
     {
         rb = GetComponentInChildren<Rigidbody>();
@@ -29,6 +34,8 @@ public class Microfono1 : MonoBehaviour
         audioSource.clip = audioMicrophone;
         //audioSource.Play();
         audioGrabado = new float[longitud];
+        contadorSamples = 0;
+        puntosYRayas = string.Empty;
 
     }
 
@@ -44,8 +51,6 @@ public class Microfono1 : MonoBehaviour
         }
         audioMicrophone.GetData(audioGrabado, posicionInicial);
 
-
-
         //Recorrer los datos
         for (int i = 0; i < audioGrabado.Length; i++)
         {
@@ -53,16 +58,68 @@ public class Microfono1 : MonoBehaviour
             float actualSample = Mathf.Abs(audioGrabado[i]);
             //Voy calculando la "media" de todo el array (envolvente)
             nivelMedia += actualSample;
+
+            //Rellenamos el array de crestas con true o false dependiendo de su intensidad
         }
+        
         //Calculo final de la media
         nivelMedia /= audioGrabado.Length;
 
         //Si la media es superior a la del umbral se activa la condicion
         if (nivelMedia > umbral)
         {
-            //Si detecto ruido el objeto se empuja hacia arriba
-            rb.AddForce(Vector3.up * 10);
+            CheckSampleActual(true);
+        }
+        else
+        {
+            CheckSampleActual(false);
         }
 
+    }
+
+    void CheckSampleActual(bool sample)
+    {
+        sampleActual = sample;
+
+        if (sampleActual && sampleAnterior)
+        {
+            contadorSamples++;
+        }
+        else if (sampleActual && !sampleAnterior) 
+        {
+            historiaContadorSamples.Add(contadorSamples);
+            if (70 < contadorSamples && contadorSamples < 140)
+            {
+                puntosYRayas += "";
+            }
+            else if (230 < contadorSamples && contadorSamples < 270)
+            {
+                puntosYRayas += " ";
+            }
+            else if (700 < contadorSamples && contadorSamples < 800)
+            {
+                puntosYRayas += "/";
+            }
+            contadorSamples = 0;
+        }
+        else if (!sampleActual && sampleAnterior)
+        {
+            historiaContadorSamples.Add(contadorSamples);
+            if (70 < contadorSamples && contadorSamples < 140)
+            {
+                puntosYRayas += "·";
+            }
+            else if (290 < contadorSamples && contadorSamples < 360)
+            {
+                puntosYRayas += "_";
+            }
+            contadorSamples = 0;
+        }
+        else if (!sampleActual && !sampleAnterior)
+        {
+            contadorSamples++;
+        }
+
+        sampleAnterior = sampleActual;
     }
 }
