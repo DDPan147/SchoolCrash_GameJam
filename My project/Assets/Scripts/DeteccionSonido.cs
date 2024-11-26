@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Microfono1 : MonoBehaviour
 {
+
+    [SerializeField]private TMP_Text text;
+
     private AudioSource audioSource;
     private AudioClip audioMicrophone;
 
@@ -53,6 +57,9 @@ public class Microfono1 : MonoBehaviour
 
     void Update()
     {
+        //Muestra el array de letras obtenidas en pantalla
+        text.text = fraseFinal;
+
         //Recopilando el array del float con lo último grabado del telefono
         int posicionInicial = Microphone.GetPosition(null) - longitud;
 
@@ -117,11 +124,11 @@ public class Microfono1 : MonoBehaviour
         else if (!sampleActual && sampleAnterior)
         {
             historiaContadorSamples.Add(contadorSamples);
-            if (70 < contadorSamples && contadorSamples < 140)
+            if (70 < contadorSamples && contadorSamples < 180)
             {
                 puntosYRayas += "·";
             }
-            else if (290 < contadorSamples && contadorSamples < 360)
+            else if (250 < contadorSamples && contadorSamples < 360)
             {
                 puntosYRayas += "_";
             }
@@ -173,6 +180,10 @@ public class Microfono1 : MonoBehaviour
                 puntosYRayas = string.Empty;
                 break;
             }
+
+            Debug.LogError("Letter not found!");
+            caracter = string.Empty;
+            puntosYRayas = string.Empty;
         }
     }
 
