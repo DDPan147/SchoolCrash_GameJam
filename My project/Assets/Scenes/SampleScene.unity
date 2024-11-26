@@ -176,6 +176,68 @@ MonoBehaviour:
     letra: 100
   - morse: "\xB7"
     letra: 101
+  - morse: "\xB7\xB7_\xB7"
+    letra: 102
+  - morse: "__\xB7"
+    letra: 103
+  - morse: "\xB7\xB7\xB7\xB7"
+    letra: 104
+  - morse: "\xB7\xB7"
+    letra: 105
+  - morse: "\xB7___"
+    letra: 106
+  - morse: "_\xB7_"
+    letra: 107
+  - morse: "\xB7_\xB7\xB7"
+    letra: 108
+  - morse: __
+    letra: 109
+  - morse: "_\xB7"
+    letra: 110
+  - morse: ___
+    letra: 111
+  - morse: "\xB7__\xB7"
+    letra: 112
+  - morse: "__\xB7_"
+    letra: 113
+  - morse: "\xB7_\xB7"
+    letra: 114
+  - morse: "\xB7\xB7\xB7"
+    letra: 115
+  - morse: _
+    letra: 116
+  - morse: "\xB7\xB7_"
+    letra: 117
+  - morse: "\xB7\xB7\xB7_"
+    letra: 118
+  - morse: "\xB7__"
+    letra: 119
+  - morse: "_\xB7\xB7_"
+    letra: 120
+  - morse: "_\xB7__"
+    letra: 121
+  - morse: "__\xB7\xB7"
+    letra: 122
+  - morse: "\xB7____"
+    letra: 49
+  - morse: "\xB7\xB7___"
+    letra: 50
+  - morse: "\xB7\xB7\xB7__"
+    letra: 51
+  - morse: "\xB7\xB7\xB7\xB7_"
+    letra: 52
+  - morse: "\xB7\xB7\xB7\xB7\xB7"
+    letra: 53
+  - morse: "_\xB7\xB7\xB7\xB7"
+    letra: 54
+  - morse: "__\xB7\xB7\xB7"
+    letra: 55
+  - morse: "___\xB7\xB7"
+    letra: 56
+  - morse: "____\xB7"
+    letra: 57
+  - morse: _____
+    letra: 48
 --- !u!54 &28222895
 Rigidbody:
   m_ObjectHideFlags: 0
