@@ -29,6 +29,8 @@ public class Microfono1 : MonoBehaviour
 
     public string fraseFinal;
 
+    public string caracter;
+
     [System.Serializable]
     public struct alfabetoMorse
     {
@@ -128,6 +130,10 @@ public class Microfono1 : MonoBehaviour
         else if (!sampleActual && !sampleAnterior)
         {
             contadorSamples++;
+            if (contadorSamples == 2000)
+            {
+                AlphabethChecker();
+            }
         }
 
         sampleAnterior = sampleActual;
@@ -136,7 +142,7 @@ public class Microfono1 : MonoBehaviour
     void CharacterConverter()
     {
         char[] ArrayCaracteres = puntosYRayas.ToCharArray();
-        string caracter = string.Empty;
+        caracter = string.Empty;
 
         foreach (char C in ArrayCaracteres)
         {
@@ -147,6 +153,7 @@ public class Microfono1 : MonoBehaviour
             else if(C == '/')
             {
                 AlphabethChecker();
+                fraseFinal += " ";
             }
             else
             {
@@ -157,6 +164,17 @@ public class Microfono1 : MonoBehaviour
 
     void AlphabethChecker()
     {
-
+        foreach (alfabetoMorse a in alfabeto)
+        {
+            if (a.morse == caracter)
+            {
+                fraseFinal += a.letra;
+                caracter = string.Empty;
+                puntosYRayas = string.Empty;
+                break;
+            }
+        }
     }
+
+
 }

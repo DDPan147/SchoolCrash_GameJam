@@ -161,6 +161,19 @@ MonoBehaviour:
   nivelMedia: 0
   umbral: 0.01
   historiaContadorSamples: 
+  puntosYRayas: 
+  fraseFinal: 
+  alfabeto:
+  - morse: "\xB7_"
+    letra: 97
+  - morse: "_\xB7\xB7\xB7"
+    letra: 98
+  - morse: "_\xB7_\xB7"
+    letra: 99
+  - morse: "_\xB7\xB7"
+    letra: 100
+  - morse: "\xB7"
+    letra: 101
 --- !u!54 &28222895
 Rigidbody:
   m_ObjectHideFlags: 0
