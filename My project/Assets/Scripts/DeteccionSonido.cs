@@ -111,11 +111,11 @@ public class Microfono1 : MonoBehaviour
             {
                 puntosYRayas += "";
             }
-            else if (170 < contadorSamples && contadorSamples < 400)
+            else if (170 < contadorSamples && contadorSamples < 500)
             {
                 puntosYRayas += " "; CharacterConverter();
             }
-            else if (700 < contadorSamples && contadorSamples < 800)
+            else if (700 < contadorSamples && contadorSamples < 900)
             {
                 puntosYRayas += "/"; CharacterConverter();
             }
@@ -137,7 +137,7 @@ public class Microfono1 : MonoBehaviour
         else if (!sampleActual && !sampleAnterior)
         {
             contadorSamples++;
-            if (contadorSamples == 2000)
+            if (contadorSamples >= 2000 && puntosYRayas != string.Empty)
             {
                 AlphabethChecker();
             }
@@ -180,7 +180,9 @@ public class Microfono1 : MonoBehaviour
                 puntosYRayas = string.Empty;
                 break;
             }
-
+        }
+        if(caracter !=  string.Empty)
+        {
             Debug.LogError("Letter not found!");
             caracter = string.Empty;
             puntosYRayas = string.Empty;
