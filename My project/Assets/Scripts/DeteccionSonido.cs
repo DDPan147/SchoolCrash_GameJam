@@ -107,7 +107,7 @@ public class Microfono1 : MonoBehaviour
         else if (sampleActual && !sampleAnterior) 
         {
             historiaContadorSamples.Add(contadorSamples);
-            if (70 < contadorSamples && contadorSamples < 140)
+            if (50 < contadorSamples && contadorSamples < 140)
             {
                 puntosYRayas += "";
             }
@@ -120,25 +120,28 @@ public class Microfono1 : MonoBehaviour
                 puntosYRayas += "/"; CharacterConverter();
             }
             contadorSamples = 0;
+            //CancelInvoke();
         }
         else if (!sampleActual && sampleAnterior)
         {
             historiaContadorSamples.Add(contadorSamples);
-            if (70 < contadorSamples && contadorSamples < 180)
+            if (50 < contadorSamples && contadorSamples < 150)
             {
                 puntosYRayas += "·";
             }
-            else if (250 < contadorSamples && contadorSamples < 360)
+            else if (170 < contadorSamples && contadorSamples < 500)
             {
                 puntosYRayas += "_";
             }
             contadorSamples = 0;
+            //Invoke("CharacterConverter", 4.0f);
         }
         else if (!sampleActual && !sampleAnterior)
         {
             contadorSamples++;
-            if (contadorSamples >= 2000 && puntosYRayas != string.Empty)
+            if (contadorSamples >= 1000 && puntosYRayas != string.Empty)
             {
+                CharacterConverter();
                 AlphabethChecker();
             }
         }
