@@ -26,6 +26,16 @@ public class Microfono1 : MonoBehaviour
     int contadorSamples;
     [SerializeField]List<int> historiaContadorSamples = new List<int>();
     public string puntosYRayas;
+
+    public string fraseFinal;
+
+    [System.Serializable]
+    public struct alfabetoMorse
+    {
+        public string morse;
+        public char letra;
+    }
+    public alfabetoMorse[] alfabeto;
     void Start()
     {
         rb = GetComponentInChildren<Rigidbody>();
@@ -36,7 +46,7 @@ public class Microfono1 : MonoBehaviour
         audioGrabado = new float[longitud];
         contadorSamples = 0;
         puntosYRayas = string.Empty;
-
+        fraseFinal = string.Empty;
     }
 
     void Update()
@@ -94,11 +104,11 @@ public class Microfono1 : MonoBehaviour
             }
             else if (170 < contadorSamples && contadorSamples < 400)
             {
-                puntosYRayas += " ";
+                puntosYRayas += " "; CharacterConverter();
             }
             else if (700 < contadorSamples && contadorSamples < 800)
             {
-                puntosYRayas += " / ";
+                puntosYRayas += "/"; CharacterConverter();
             }
             contadorSamples = 0;
         }
@@ -121,5 +131,32 @@ public class Microfono1 : MonoBehaviour
         }
 
         sampleAnterior = sampleActual;
+    }
+
+    void CharacterConverter()
+    {
+        char[] ArrayCaracteres = puntosYRayas.ToCharArray();
+        string caracter = string.Empty;
+
+        foreach (char C in ArrayCaracteres)
+        {
+            if(C == ' ')
+            {
+                AlphabethChecker();
+            }
+            else if(C == '/')
+            {
+                AlphabethChecker();
+            }
+            else
+            {
+                caracter += char.ToString(C);
+            }
+        }
+    }
+
+    void AlphabethChecker()
+    {
+
     }
 }
