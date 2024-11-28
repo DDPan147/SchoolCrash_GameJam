@@ -25,9 +25,13 @@ public class Microfono1 : MonoBehaviour
     float[] audioGrabado;
     const int longitud = 512;
 
+    [Range(5.0f, 60.0f)]
+    public float frecuenciaDePitido;
+
     bool sampleActual;
     bool sampleAnterior;
     int contadorSamples;
+    int contadorSamplesConvertido;
     [SerializeField]List<int> historiaContadorSamples = new List<int>();
     public string puntosYRayas;
 
@@ -103,19 +107,20 @@ public class Microfono1 : MonoBehaviour
         if (sampleActual && sampleAnterior)
         {
             contadorSamples++;
+            contadorSamplesConvertido = Mathf.RoundToInt(contadorSamples * frecuenciaDePitido / 5);
         }
         else if (sampleActual && !sampleAnterior) 
         {
-            historiaContadorSamples.Add(contadorSamples);
-            if (50 < contadorSamples && contadorSamples < 140)
+            historiaContadorSamples.Add(contadorSamplesConvertido);
+            if (50 < contadorSamplesConvertido && contadorSamplesConvertido < 140)
             {
                 puntosYRayas += "";
             }
-            else if (170 < contadorSamples && contadorSamples < 500)
+            else if (170 < contadorSamplesConvertido && contadorSamplesConvertido < 500)
             {
                 puntosYRayas += " "; CharacterConverter();
             }
-            else if (700 < contadorSamples && contadorSamples < 900)
+            else if (700 < contadorSamplesConvertido && contadorSamplesConvertido < 900)
             {
                 puntosYRayas += "/"; CharacterConverter();
             }
@@ -124,12 +129,12 @@ public class Microfono1 : MonoBehaviour
         }
         else if (!sampleActual && sampleAnterior)
         {
-            historiaContadorSamples.Add(contadorSamples);
-            if (50 < contadorSamples && contadorSamples < 150)
+            historiaContadorSamples.Add(contadorSamplesConvertido);
+            if (50 < contadorSamplesConvertido && contadorSamplesConvertido < 150)
             {
                 puntosYRayas += "·";
             }
-            else if (170 < contadorSamples && contadorSamples < 500)
+            else if (170 < contadorSamplesConvertido && contadorSamplesConvertido < 500)
             {
                 puntosYRayas += "_";
             }
@@ -139,7 +144,8 @@ public class Microfono1 : MonoBehaviour
         else if (!sampleActual && !sampleAnterior)
         {
             contadorSamples++;
-            if (contadorSamples >= 1000 && puntosYRayas != string.Empty)
+            contadorSamplesConvertido = Mathf.RoundToInt(contadorSamples * frecuenciaDePitido / 5);
+            if (contadorSamplesConvertido >= 1000 && puntosYRayas != string.Empty)
             {
                 CharacterConverter();
                 AlphabethChecker();

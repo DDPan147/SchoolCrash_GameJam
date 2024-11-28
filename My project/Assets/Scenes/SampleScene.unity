@@ -160,8 +160,9 @@ MonoBehaviour:
   tiempoGrabacion: 1
   frecuencia: 44100
   nivelMedia: 0
-  umbral: 0.01
-  historiaContadorSamples: 
+  umbral: 0.005
+  frecuenciaDePitido: 5
+  historiaContadorSamples: []
   puntosYRayas: 
   fraseFinal: 
   caracter: 
